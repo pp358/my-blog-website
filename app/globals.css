@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans-family), "Source Sans 3", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-display: var(--font-display-family), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-serif-family), Georgia, "Times New Roman", serif;
+  --color-paper: #f6f3ee;
+  --color-paper-deep: #efe8df;
+  --color-card: #fffdfb;
+  --color-ink: #1f1a17;
+  --color-muted: #5c534c;
+  --color-faint: #6a6158;
+  --color-line: #e4dbd2;
+  --color-finance: #1b5f40;
+  --color-finance-soft: #e7f2ec;
+  --color-bedtime: #31457d;
+  --color-bedtime-soft: #e8ebf5;
+  --color-motivation: #8f4328;
+  --color-motivation-soft: #f8eee8;
+  --color-learning: #1a6570;
+  --color-learning-soft: #e5f3f4;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #efe2c9;
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+.prose {
+  --tw-prose-body: #3c352f;
+  --tw-prose-headings: #1f1a17;
+  --tw-prose-bold: #1f1a17;
+  --tw-prose-links: #1a6570;
+  --tw-prose-quotes: #3c352f;
+  --tw-prose-quote-borders: #e4dbd2;
+  --tw-prose-bullets: #6a6158;
+  --tw-prose-counters: #5c534c;
+  --tw-prose-hr: #e4dbd2;
+  --tw-prose-th-borders: #e4dbd2;
+  --tw-prose-td-borders: #efe8df;
+  font-family: var(--font-serif-family), Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  max-width: 68ch;
+}
+
+.prose-finance {
+  --tw-prose-links: #1b5f40;
+}
+
+.prose-bedtime {
+  --tw-prose-links: #31457d;
+}
+
+.prose-motivation {
+  --tw-prose-links: #8f4328;
+}
+
+.prose-learning {
+  --tw-prose-links: #1a6570;
+}
+
+.prose :where(h2, h3, h4) {
+  font-family: var(--font-display-family), Georgia, serif;
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  scroll-margin-top: 6.5rem;
+}
+
+.prose :where(a) {
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.prose :where(table) {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  font-family: var(--font-sans-family), ui-sans-serif, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.card-lift {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(31, 26, 23, 0.06);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 700ms ease both;
+}
+
+html[lang="hi"] body {
+  font-family: var(--font-hi-sans), var(--font-sans-family), sans-serif;
+}
+
+html[lang="hi"] .font-display,
+html[lang="hi"] .prose,
+html[lang="hi"] .prose :where(h1, h2, h3, h4) {
+  font-family: var(--font-hi-serif), var(--font-display-family), Georgia, serif;
+}
+
+@media (min-width: 768px) {
+  .prose {
+    font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+}
