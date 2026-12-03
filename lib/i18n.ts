@@ -31,6 +31,7 @@ type CategoryCopy = {
   description: string;
   intro: string;
   homeHeading: string;
+  tileAlt: string;
 };
 
 type Block =
@@ -64,12 +65,15 @@ export type Dictionary = {
   heroTitle: string;
   heroDek: string;
   heroImageAlt: string;
+  categoriesHeading: string;
   newsletterKicker: string;
   newsletterTitle: string;
   newsletterNote: string;
-  newsletterEmail: string;
-  newsletterButton: string;
-  newsletterLegend: string;
+  ages: string;
+  ageLabel: string;
+  readAloud: string;
+  publishedBy: string;
+  contactUnset: string;
   footerRead: string;
   footerSite: string;
   footerBlurb: string;
@@ -78,6 +82,7 @@ export type Dictionary = {
   published: string;
   updated: string;
   minuteRead: string;
+  readingTime: string;
   share: string;
   copyLink: string;
   copied: string;
@@ -104,11 +109,6 @@ export type Dictionary = {
   goHome: string;
   searchArticles: string;
   policyNote: string;
-  contactName: string;
-  contactEmail: string;
-  contactMessage: string;
-  contactButton: string;
-  contactFormNote: string;
   links: {
     about: string;
     contact: string;
@@ -153,13 +153,17 @@ const en: Dictionary = {
     "Bright Hearth is an independent editorial site. Read the same pieces in English or Hindi: household finances, original bedtime stories, short motivational tales, and notes on learning.",
   heroImageAlt:
     "An illustration of a quiet reading corner with an open book, a leafy plant, a window, and a small jar of coins.",
-  newsletterKicker: "Newsletter",
-  newsletterTitle: "A letter, when we are ready",
+  categoriesHeading: "Start with a subject",
+  newsletterKicker: "New writing",
+  newsletterTitle: "New pieces are published on the site",
   newsletterNote:
-    "We may one day send a short note when new guides and stories are published. Signup is not open. This form does not collect or store an email address.",
-  newsletterEmail: "Email address",
-  newsletterButton: "Not open yet",
-  newsletterLegend: "Newsletter signup is not available",
+    "There is no email list. When a guide or a story is ready, it appears here in English and Hindi. You do not need to sign up.",
+  ages: "Ages {min}–{max}",
+  ageLabel: "Suggested age",
+  readAloud: "About {n} min to read aloud",
+  publishedBy: "Published by {name}.",
+  contactUnset:
+    "A public email address has not been set. The publisher can add NEXT_PUBLIC_CONTACT_EMAIL and rebuild when readers should be able to write.",
   footerRead: "Read",
   footerSite: "The site",
   footerBlurb:
@@ -169,6 +173,7 @@ const en: Dictionary = {
   published: "Published",
   updated: "Updated",
   minuteRead: "{n} min read",
+  readingTime: "Reading time",
   share: "Share",
   copyLink: "Copy link",
   copied: "Copied",
@@ -197,12 +202,7 @@ const en: Dictionary = {
   goHome: "Go home",
   searchArticles: "Search articles",
   policyNote:
-    "Starter text for this website. Replace the placeholder contact details before you publish, and ask a qualified person to review the policies if you need them to cover a real business.",
-  contactName: "Name",
-  contactEmail: "Email",
-  contactMessage: "Message",
-  contactButton: "Not available",
-  contactFormNote: "The form is switched off. It does not collect what you type.",
+    "These pages describe this version of Bright Hearth. They have not been reviewed by a lawyer, and they are not a substitute for legal advice.",
   links: {
     about: "About",
     contact: "Contact",
@@ -220,6 +220,7 @@ const en: Dictionary = {
       intro:
         "Everyday money, explained calmly. These guides use clearly invented examples so you can follow the arithmetic. They are not a plan for your own finances.",
       homeHeading: "Household money, without the fog",
+      tileAlt: "An illustration of a notebook, stacked coins, and a savings jar on a warm wooden table.",
     },
     "bedtime-stories": {
       name: "Bedtime Stories",
@@ -229,6 +230,7 @@ const en: Dictionary = {
       intro:
         "Short original stories for the last few minutes of the day. The rabbits, elephants, and stars in these pages were created for Bright Hearth.",
       homeHeading: "Stories for the last light",
+      tileAlt: "An illustration of a small rabbit on a hill, looking at a pale moon above dark trees.",
     },
     "motivational-stories": {
       name: "Motivational Stories",
@@ -238,6 +240,7 @@ const en: Dictionary = {
       intro:
         "Fictional stories about keeping going. They are meant to encourage a reader, not to guarantee an outcome.",
       homeHeading: "Tales about keeping going",
+      tileAlt: "An illustration of stepping stones climbing a quiet hill toward a warm evening sky.",
     },
     "life-and-learning": {
       name: "Life and Learning",
@@ -247,6 +250,7 @@ const en: Dictionary = {
       intro:
         "Ideas for ordinary days: how to look after your hours, your reading, and the start of the morning. Keep what fits and leave the rest.",
       homeHeading: "Habits for ordinary days",
+      tileAlt: "An illustration of a chair, a stack of books, and a window letting in soft morning light.",
     },
   },
   pages: {
@@ -257,20 +261,19 @@ const en: Dictionary = {
       blocks: [
         { type: "p", text: "Bright Hearth is a reading site with four sections: finance guides, children's bedtime stories, motivational stories, and articles on life and learning. Every article is available in English and Hindi. The aim is to publish clear, original writing that people can read slowly, in the language they prefer." },
         { type: "p", text: "Articles are credited to the Bright Hearth Editorial Team. That name is a byline for whoever edits this site. It is not a registered company, and it is not a claim of a financial licence, teaching qualification, medical qualification, or other credential." },
-        { type: "p", text: "A legal name, postal address, and company registration are not published here yet. The contact email shown on the site is a placeholder: hello@example.com. Replace it with an inbox you control before you invite readers to write to you." },
-        { type: "p", text: "The stories are fiction. The finance and learning articles are general education. None of them are personal advice. Illustrations are original drawings made for this website." },
+        { type: "h2", text: "Who is responsible" },
+        { type: "p", text: "Bright Hearth is edited and published independently. The public name of the publisher is shown below. A postal address and a company registration number are not published, because none has been supplied for this site. Nothing here should be read as a financial licence, a teaching qualification, or a medical credential." },
+        { type: "p", text: "The stories are original fiction. The finance and learning articles are general education, with invented examples labelled as such. Illustrations are original drawings made for this website. The same article is maintained in English and Hindi." },
       ],
     },
     contact: {
       kicker: "Contact",
       title: "Contact us",
-      description: "How to reach the people who publish Bright Hearth, including the placeholder email address.",
+      description: "How to reach the people who publish Bright Hearth.",
       blocks: [
-        { type: "p", text: "Placeholder email: hello@example.com. Replace it with an address you actually read. This template does not include a phone number, street address, or company number, because those details should come from you and should not be invented." },
+        { type: "p", text: "There is no contact form on this site, and nothing you type into a page is sent to the publisher. If a public email is configured, it is shown below and in the footer. No phone number, street address, or company number is published." },
         { type: "h2", text: "What you can write about" },
-        { type: "ul", items: ["A correction to an article", "A broken page or a missing image", "A question about reusing an illustration or article", "A privacy request once you are actually collecting information"] },
-        { type: "h2", text: "This page does not send messages" },
-        { type: "p", text: "There is no contact form that stores or delivers a message. The fields below are a visual placeholder. Nothing you type is submitted." },
+        { type: "ul", items: ["A correction to an article, in either language", "A broken page or a missing image", "A question about reusing an illustration or article", "A privacy question about this static site"] },
       ],
     },
     privacy: {
@@ -278,14 +281,14 @@ const en: Dictionary = {
       title: "Privacy policy",
       description: "What this static version of Bright Hearth does and does not collect about visitors.",
       blocks: [
-        { type: "p", text: "Template prepared in December 2026. It has not been reviewed by a lawyer. This describes the first version of the site. Update it if you add analytics, email signup, ads, or a contact form that actually sends." },
+        { type: "p", text: "This describes the site as published in December 2026. It has not been reviewed by a lawyer. If analytics, advertising, an email list, or a working contact form are added later, this page should be updated first." },
         { type: "h2", text: "What this version collects" },
-        { type: "p", text: "The site is a collection of static pages in English and Hindi. There are no accounts, no comments, and no newsletter list. The newsletter box and the contact form are switched off." },
+        { type: "p", text: "The site is a collection of static pages in English and Hindi. There are no accounts, no comments, and no email list. There is no newsletter box and no contact form." },
         { type: "p", text: "Search runs in your browser. The words you type are placed in the page address. Our code does not send that search to a separate service. The company that hosts the site may still record the address in ordinary server logs." },
         { type: "h2", text: "Children" },
-        { type: "p", text: "Some stories are written for children to hear. The site is not set up to collect personal information from children. Do not send a child's name, photo, or contact details to the placeholder email." },
+        { type: "p", text: "Some stories are written for children to hear. The site is not set up to collect personal information from children. Please do not send a child's name, photo, or contact details." },
         { type: "h2", text: "Contact" },
-        { type: "p", text: "Privacy questions can be sent to hello@example.com only after you replace it with a real inbox. Until then, that address is not a working privacy contact." },
+        { type: "p", text: "If a public email is configured, it is shown on the contact page. Use that address for a privacy question about this site. If no email is shown, a public privacy contact has not been published yet." },
       ],
     },
     terms: {
@@ -293,7 +296,7 @@ const en: Dictionary = {
       title: "Terms and conditions",
       description: "The terms for reading Bright Hearth, including what you may do with the articles and illustrations.",
       blocks: [
-        { type: "p", text: "Template prepared in December 2026. It has not been reviewed by a lawyer." },
+        { type: "p", text: "These terms describe the site as published in December 2026. They have not been reviewed by a lawyer." },
         { type: "h2", text: "Using the site" },
         { type: "p", text: "You may read the pages in English or Hindi, share links to them, and print a copy for your own use. You may not copy the articles or illustrations onto another site, sell them, or present them as your own work without permission." },
         { type: "h2", text: "The writing" },
@@ -307,7 +310,7 @@ const en: Dictionary = {
       title: "Disclaimer",
       description: "Important limits on Bright Hearth articles, including the finance disclaimer.",
       blocks: [
-        { type: "p", text: "Template prepared in December 2026. It has not been reviewed by a lawyer." },
+        { type: "p", text: "This disclaimer describes the site as published in December 2026. It has not been reviewed by a lawyer." },
         { type: "h2", text: "Finance" },
         { type: "p", text: "Finance articles are educational information only. They are not individualized financial, investment, tax, or legal advice. They are not a recommendation to buy, sell, or hold any product." },
         { type: "p", text: "Numbers in those articles are invented so a method is easier to follow. Interest rates, fees, tax rules, and loan terms change. Check the current documents from your own provider before you act." },
@@ -322,14 +325,20 @@ const en: Dictionary = {
       title: "Editorial policy",
       description: "How Bright Hearth writes, labels examples, chooses images, and handles corrections.",
       blocks: [
+        { type: "h2", text: "Ownership" },
+        { type: "p", text: "Bright Hearth is an independent editorial project. One editor is responsible for what is published. The byline on articles is the Bright Hearth Editorial Team. That name is not a newsroom, a bank, a school, or a licensed advisory firm. The public publisher name and email, when an email has been configured, are on the contact page." },
         { type: "h2", text: "Two languages, one article" },
-        { type: "p", text: "Each article is published in English and Hindi from two files that share a slug. The Hindi page is a translation of the same piece, not a different story. Headings, examples, and cautions should match in meaning." },
-        { type: "h2", text: "Examples" },
-        { type: "p", text: "When a finance or learning article needs numbers or a sample household, those details are illustrative and marked in the article. The sample articles do not invent statistics, credentials, or quotations from real people." },
+        { type: "p", text: "Each article is published in English and Hindi from two files that share a web address. The Hindi page is a translation of the same piece, not a different story. Headings, numbers, age labels, cautions, and sources should match in meaning. A correction in one language is published in the other before the page is treated as finished." },
+        { type: "h2", text: "Finance" },
+        { type: "p", text: "Finance articles are education. Household names and rupee amounts inside an example are invented and labelled. A rate, a tax threshold, or an insurance limit is not copied in as if it will stay true. Where a current rule matters, the article points to the public office that publishes it, such as the Reserve Bank of India, the Deposit Insurance and Credit Guarantee Corporation, or the Income Tax Department. Readers still need their own bank's documents." },
+        { type: "h2", text: "Stories" },
+        { type: "p", text: "Bedtime stories and motivational stories are original fiction. An age range on a bedtime story is a guide for the adult who is reading aloud. It is not a developmental assessment. Reading time is an estimate from the length of the text." },
         { type: "h2", text: "Images" },
-        { type: "p", text: "Illustrations are original drawings created for this website. Alt text should describe the picture in the language of the page." },
+        { type: "p", text: "Illustrations are original drawings created for this website. Alt text describes the picture in the language of the page." },
+        { type: "h2", text: "Independence" },
+        { type: "p", text: "Articles on this site are not paid placements. If that ever changes, the article itself will say who paid and what was agreed. There is no affiliate programme in this version." },
         { type: "h2", text: "Corrections" },
-        { type: "p", text: "If an article is updated, change updatedAt in both language files when the meaning changes. A meaningful factual correction should be visible in both languages." },
+        { type: "p", text: "When the meaning of an article changes, the updated date changes in both languages. A reader who finds a factual mistake can write to the contact email when one is published. The correction should be visible in English and Hindi." },
       ],
     },
   },
@@ -364,13 +373,17 @@ const hi: Dictionary = {
     "ब्राइट हार्थ एक स्वतंत्र पठन-साइट है। वही लेख अंग्रेज़ी और हिन्दी में पढ़ें: घर का वित्त, मौलिक बाल कहानियाँ, छोटी प्रेरणा कथाएँ, और सीखने की बातें।",
   heroImageAlt:
     "एक शांत पढ़ने के कोने का चित्र, जिसमें खुली किताब, पौधा, खिड़की और सिक्कों का छोटा जार है।",
-  newsletterKicker: "पत्र",
-  newsletterTitle: "जब हम तैयार हों, एक पत्र",
+  categoriesHeading: "किसी विषय से शुरू करें",
+  newsletterKicker: "नया लेखन",
+  newsletterTitle: "नए लेख इसी साइट पर छपते हैं",
   newsletterNote:
-    "नए लेख छपने पर हम कभी एक छोटा पत्र भेज सकते हैं। साइनअप अभी खुला नहीं है। यह फ़ॉर्म ईमेल पता इकट्ठा या सहेजता नहीं है।",
-  newsletterEmail: "ईमेल पता",
-  newsletterButton: "अभी उपलब्ध नहीं",
-  newsletterLegend: "पत्र की सदस्यता अभी उपलब्ध नहीं है",
+    "कोई ईमेल सूची नहीं है। जब कोई लेख तैयार होता है, वह यहीं अंग्रेज़ी और हिन्दी में दिखता है। साइनअप की ज़रूरत नहीं।",
+  ages: "आयु {min}–{max}",
+  ageLabel: "सुझाई आयु",
+  readAloud: "लगभग {n} मिनट में सुनाएँ",
+  publishedBy: "प्रकाशक: {name}.",
+  contactUnset:
+    "सार्वजनिक ईमेल अभी सेट नहीं है। जब पाठक लिख सकें, तब प्रकाशक NEXT_PUBLIC_CONTACT_EMAIL जोड़कर साइट फिर बना सकता है।",
   footerRead: "पढ़ें",
   footerSite: "साइट",
   footerBlurb:
@@ -380,6 +393,7 @@ const hi: Dictionary = {
   published: "प्रकाशित",
   updated: "अद्यतन",
   minuteRead: "{n} मिनट का पठन",
+  readingTime: "पढ़ने का समय",
   share: "साझा करें",
   copyLink: "लिंक कॉपी करें",
   copied: "कॉपी हो गया",
@@ -408,12 +422,7 @@ const hi: Dictionary = {
   goHome: "मुखपृष्ठ",
   searchArticles: "लेख खोजें",
   policyNote:
-    "यह इस वेबसाइट का प्रारंभिक पाठ है। प्रकाशन से पहले प्लेसहोल्डर संपर्क विवरण बदलें। यदि ये नीतियाँ किसी वास्तविक व्यवसाय पर लागू करनी हों, तो किसी योग्य व्यक्ति से समीक्षा कराएँ।",
-  contactName: "नाम",
-  contactEmail: "ईमेल",
-  contactMessage: "संदेश",
-  contactButton: "उपलब्ध नहीं",
-  contactFormNote: "फ़ॉर्म बंद है। आप जो लिखते हैं, वह कहीं नहीं जाता।",
+    "ये पृष्ठ ब्राइट हार्थ के इस संस्करण का वर्णन करते हैं। किसी वकील ने इनकी समीक्षा नहीं की है, और ये कानूनी सलाह का विकल्प नहीं हैं।",
   links: {
     about: "हमारे बारे में",
     contact: "संपर्क",
@@ -431,6 +440,7 @@ const hi: Dictionary = {
       intro:
         "रोज़ के पैसे, शांत भाषा में। इन लेखों के उदाहरण काल्पनिक हैं, ताकि हिसाब दिख सके। ये आपके अपने वित्त की योजना नहीं हैं।",
       homeHeading: "घर के पैसे, बिना कोहरे के",
+      tileAlt: "एक कॉपी, सिक्कों के ढेर और बचत के जार का चित्र, गर्म लकड़ी की मेज़ पर।",
     },
     "bedtime-stories": {
       name: "सोते समय की कहानियाँ",
@@ -440,6 +450,7 @@ const hi: Dictionary = {
       intro:
         "दिन के आखिरी मिनटों के लिए छोटी मौलिक कहानियाँ। इनमें खरगोश, हाथी और तारे इसी साइट के लिए रचे गए हैं।",
       homeHeading: "आखिरी रोशनी की कहानियाँ",
+      tileAlt: "पहाड़ी पर एक छोटे खरगोश का चित्र, जो काले पेड़ों के ऊपर हल्के चाँद को देख रहा है।",
     },
     "motivational-stories": {
       name: "प्रेरणादायक कहानियाँ",
@@ -449,6 +460,7 @@ const hi: Dictionary = {
       intro:
         "डटे रहने की काल्पनिक कहानियाँ। ये हौसला देने के लिए हैं, किसी नतीजे की गारंटी नहीं।",
       homeHeading: "डटे रहने की कथाएँ",
+      tileAlt: "शांत पहाड़ी पर चढ़ते पत्थर के कदमों का चित्र, गर्म शाम के आसमान की ओर।",
     },
     "life-and-learning": {
       name: "जीवन और सीखना",
@@ -458,6 +470,7 @@ const hi: Dictionary = {
       intro:
         "साधारण दिनों के लिए विचार: अपने घंटों, पढ़ने और सुबह की शुरुआत का ख्याल। जो जँचे रखें, बाकी छोड़ दें।",
       homeHeading: "साधारण दिनों की आदतें",
+      tileAlt: "कुर्सी, किताबों के ढेर और नरम सुबह की रोशनी देती खिड़की का चित्र।",
     },
   },
   pages: {
@@ -468,20 +481,19 @@ const hi: Dictionary = {
       blocks: [
         { type: "p", text: "ब्राइट हार्थ एक पठन-साइट है। इसमें चार भाग हैं: वित्त, बच्चों की सोते समय की कहानियाँ, प्रेरणादायक कहानियाँ, और जीवन व सीखने के लेख। हर लेख अंग्रेज़ी और हिन्दी दोनों में है। मकसद साफ़, मौलिक लेखन है, जिसे लोग अपनी भाषा में धीरे पढ़ सकें।" },
         { type: "p", text: "लेखों पर ब्राइट हार्थ संपादकीय टीम का नाम है। यह इस साइट के संपादकों का लेखकीय नाम है। यह कोई पंजीकृत कंपनी नहीं है, और न ही वित्तीय लाइसेंस, अध्यापन योग्यता, चिकित्सा योग्यता या किसी अन्य प्रमाण का दावा है।" },
-        { type: "p", text: "कानूनी नाम, डाक पता और कंपनी पंजीकरण यहाँ अभी नहीं दिए गए हैं। साइट पर दिखा ईमेल hello@example.com एक प्लेसहोल्डर है। पाठकों को लिखने के लिए बुलाने से पहले इसे अपने असली पते से बदलें।" },
-        { type: "p", text: "कहानियाँ कल्पना हैं। वित्त और सीखने के लेख सामान्य शिक्षा हैं। इनमें से कोई व्यक्तिगत सलाह नहीं है। चित्र इस वेबसाइट के लिए बनाए गए मौलिक चित्र हैं।" },
+        { type: "h2", text: "ज़िम्मेदारी किसकी है" },
+        { type: "p", text: "ब्राइट हार्थ स्वतंत्र रूप से संपादित और प्रकाशित होता है। प्रकाशक का सार्वजनिक नाम नीचे दिया है। डाक पता और कंपनी पंजीकरण संख्या नहीं दी गई है, क्योंकि इस साइट के लिए वे विवरण नहीं दिए गए। इसे वित्तीय लाइसेंस, अध्यापन योग्यता या चिकित्सा प्रमाण न पढ़ें।" },
+        { type: "p", text: "कहानियाँ मौलिक कल्पना हैं। वित्त और सीखने के लेख सामान्य शिक्षा हैं, और उनके उदाहरण काल्पनिक बताकर लिखे गए हैं। चित्र इस वेबसाइट के लिए बनाए गए हैं। वही लेख अंग्रेज़ी और हिन्दी दोनों में रखा जाता है।" },
       ],
     },
     contact: {
       kicker: "संपर्क",
       title: "संपर्क करें",
-      description: "ब्राइट हार्थ के प्रकाशकों तक पहुँचने का तरीका, प्लेसहोल्डर ईमेल के साथ।",
+      description: "ब्राइट हार्थ के प्रकाशक तक पहुँचने का तरीका।",
       blocks: [
-        { type: "p", text: "प्लेसहोल्डर ईमेल: hello@example.com। इसे उस पते से बदलें जिसे आप सच में पढ़ते हैं। इस टेम्पलेट में फ़ोन नंबर, सड़क का पता या कंपनी नंबर नहीं है, क्योंकि ये विवरण आपसे आने चाहिए और इन्हें गढ़ा नहीं जाना चाहिए।" },
+        { type: "p", text: "इस साइट पर कोई संपर्क फ़ॉर्म नहीं है, और किसी पृष्ठ पर लिखा गया शब्द प्रकाशक तक नहीं जाता। यदि सार्वजनिक ईमेल सेट है, वह नीचे और फ़ुटर में दिखेगा। फ़ोन नंबर, सड़क का पता या कंपनी नंबर प्रकाशित नहीं है।" },
         { type: "h2", text: "आप किस बारे में लिख सकते हैं" },
-        { type: "ul", items: ["किसी लेख में सुधार", "टूटा पृष्ठ या गायब चित्र", "किसी लेख या चित्र के उपयोग की अनुमति", "जब आप सच में जानकारी इकट्ठा करने लगें, तब गोपनीयता का अनुरोध"] },
-        { type: "h2", text: "यह पृष्ठ संदेश नहीं भेजता" },
-        { type: "p", text: "कोई ऐसा फ़ॉर्म नहीं है जो संदेश सहेजे या पहुँचाए। नीचे के खाने केवल दिखावे के लिए हैं। आप जो लिखेंगे, वह कहीं जमा नहीं होगा।" },
+        { type: "ul", items: ["किसी भी भाषा के लेख में सुधार", "टूटा पृष्ठ या गायब चित्र", "किसी लेख या चित्र के उपयोग की अनुमति", "इस स्थिर साइट के बारे में गोपनीयता का प्रश्न"] },
       ],
     },
     privacy: {
@@ -489,14 +501,14 @@ const hi: Dictionary = {
       title: "गोपनीयता नीति",
       description: "ब्राइट हार्थ का यह स्थिर संस्करण आगंतुकों के बारे में क्या इकट्ठा करता है और क्या नहीं।",
       blocks: [
-        { type: "p", text: "यह टेम्पलेट दिसंबर 2026 में तैयार हुआ है। किसी वकील ने इसकी समीक्षा नहीं की है। यदि आप बाद में विश्लेषण, ईमेल सूची, विज्ञापन या सच में भेजने वाला फ़ॉर्म जोड़ें, तो इस पृष्ठ को पहले बदलें।" },
+        { type: "p", text: "यह दिसंबर 2026 में प्रकाशित साइट का वर्णन है। किसी वकील ने इसकी समीक्षा नहीं की है। यदि बाद में विश्लेषण, विज्ञापन, ईमेल सूची या काम करने वाला संपर्क फ़ॉर्म जोड़ा जाए, तो यह पृष्ठ पहले बदलना चाहिए।" },
         { type: "h2", text: "यह संस्करण क्या इकट्ठा करता है" },
-        { type: "p", text: "साइट अंग्रेज़ी और हिन्दी के स्थिर पृष्ठ हैं। कोई खाता, टिप्पणी या पत्र-सूची नहीं है। पत्र का डिब्बा और संपर्क फ़ॉर्म बंद हैं।" },
+        { type: "p", text: "साइट अंग्रेज़ी और हिन्दी के स्थिर पृष्ठ हैं। कोई खाता, टिप्पणी या ईमेल सूची नहीं है। न कोई पत्र का डिब्बा है, न संपर्क फ़ॉर्म।" },
         { type: "p", text: "खोज आपके ब्राउज़र में चलती है। जो शब्द आप लिखते हैं, वे पृष्ठ के पते में आ जाते हैं। हमारा कोड उसे किसी अलग सेवा पर नहीं भेजता। होस्ट करने वाली कंपनी साधारण सर्वर लॉग में वह पता दर्ज कर सकती है।" },
         { type: "h2", text: "बच्चे" },
-        { type: "p", text: "कुछ कहानियाँ बच्चों को सुनाने के लिए हैं। यह साइट बच्चों से व्यक्तिगत जानकारी लेने के लिए नहीं बनी। प्लेसहोल्डर ईमेल पर बच्चे का नाम, फ़ोटो या संपर्क न भेजें।" },
+        { type: "p", text: "कुछ कहानियाँ बच्चों को सुनाने के लिए हैं। यह साइट बच्चों से व्यक्तिगत जानकारी लेने के लिए नहीं बनी। कृपया बच्चे का नाम, फ़ोटो या संपर्क न भेजें।" },
         { type: "h2", text: "संपर्क" },
-        { type: "p", text: "गोपनीयता के प्रश्न hello@example.com पर तभी भेजें जब आप उसे असली इनबॉक्स से बदल चुके हों। तब तक वह पता काम करने वाला गोपनीयता संपर्क नहीं है।" },
+        { type: "p", text: "यदि सार्वजनिक ईमेल सेट है, वह संपर्क पृष्ठ पर दिखेगा। इस साइट के बारे में गोपनीयता का प्रश्न उसी पते पर लिखें। यदि ईमेल नहीं दिखता, तो सार्वजनिक गोपनीयता संपर्क अभी प्रकाशित नहीं है।" },
       ],
     },
     terms: {
@@ -504,7 +516,7 @@ const hi: Dictionary = {
       title: "नियम और शर्तें",
       description: "ब्राइट हार्थ पढ़ने के नियम, और लेखों तथा चित्रों के साथ आप क्या कर सकते हैं।",
       blocks: [
-        { type: "p", text: "यह टेम्पलेट दिसंबर 2026 में तैयार हुआ है। किसी वकील ने इसकी समीक्षा नहीं की है।" },
+        { type: "p", text: "ये नियम दिसंबर 2026 में प्रकाशित साइट का वर्णन करते हैं। किसी वकील ने इनकी समीक्षा नहीं की है।" },
         { type: "h2", text: "साइट का उपयोग" },
         { type: "p", text: "आप पृष्ठ अंग्रेज़ी या हिन्दी में पढ़ सकते हैं, उनके लिंक बाँट सकते हैं, और अपने उपयोग के लिए छाप सकते हैं। बिना अनुमति लेख या चित्र किसी दूसरी साइट पर न चिपकाएँ, न बेचें, और न अपना काम बताएँ।" },
         { type: "h2", text: "लेखन" },
@@ -518,7 +530,7 @@ const hi: Dictionary = {
       title: "अस्वीकरण",
       description: "ब्राइट हार्थ के लेखों की सीमाएँ, जिसमें वित्त का अस्वीकरण भी है।",
       blocks: [
-        { type: "p", text: "यह टेम्पलेट दिसंबर 2026 में तैयार हुआ है। किसी वकील ने इसकी समीक्षा नहीं की है।" },
+        { type: "p", text: "यह अस्वीकरण दिसंबर 2026 में प्रकाशित साइट का वर्णन करता है। किसी वकील ने इसकी समीक्षा नहीं की है।" },
         { type: "h2", text: "वित्त" },
         { type: "p", text: "वित्त लेख केवल शैक्षिक जानकारी हैं। ये आपकी व्यक्तिगत वित्तीय, निवेश, कर या कानूनी सलाह नहीं हैं। ये किसी उत्पाद को खरीदने, बेचने या रखने की सिफ़ारिश नहीं हैं।" },
         { type: "p", text: "उन लेखों की संख्याएँ काल्पनिक हैं, ताकि तरीका समझ आए। ब्याज दर, शुल्क, कर नियम और ऋण की शर्तें बदलती हैं। कदम उठाने से पहले अपने प्रदाता के वर्तमान दस्तावेज़ देखें।" },
@@ -533,14 +545,20 @@ const hi: Dictionary = {
       title: "संपादकीय नीति",
       description: "ब्राइट हार्थ कैसे लिखता है, उदाहरण कैसे चिह्नित करता है, चित्र कैसे चुनता है, और सुधार कैसे करता है।",
       blocks: [
+        { type: "h2", text: "स्वामित्व" },
+        { type: "p", text: "ब्राइट हार्थ एक स्वतंत्र संपादकीय परियोजना है। जो प्रकाशित होता है, उसकी ज़िम्मेदारी एक संपादक की है। लेखों पर ब्राइट हार्थ संपादकीय टीम का नाम है। यह नाम किसी समाचार-कक्ष, बैंक, विद्यालय या लाइसेंसशुदा सलाह फ़र्म का नहीं है। प्रकाशक का सार्वजनिक नाम और ईमेल, जब ईमेल सेट हो, संपर्क पृष्ठ पर हैं।" },
         { type: "h2", text: "दो भाषाएँ, एक लेख" },
-        { type: "p", text: "हर लेख अंग्रेज़ी और हिन्दी में छपता है, दो फ़ाइलों से, एक ही स्लग के साथ। हिन्दी पृष्ठ उसी लेख का अनुवाद है, कोई दूसरी कहानी नहीं। शीर्षक, उदाहरण और सावधानियाँ अर्थ में मेल खानी चाहिए।" },
-        { type: "h2", text: "उदाहरण" },
-        { type: "p", text: "जब वित्त या सीखने के लेख में संख्याएँ या एक नमूना परिवार चाहिए, तो वे विवरण काल्पनिक होते हैं और लेख में ऐसे चिह्नित होते हैं। नमूना लेख आँकड़े, योग्यताएँ या वास्तविक लोगों के उद्धरण गढ़ते नहीं हैं।" },
+        { type: "p", text: "हर लेख अंग्रेज़ी और हिन्दी में छपता है, एक ही पते के साथ। हिन्दी पृष्ठ उसी लेख का अनुवाद है, कोई दूसरी कहानी नहीं। शीर्षक, संख्याएँ, आयु, सावधानियाँ और स्रोत अर्थ में मेल खाने चाहिए। एक भाषा में सुधार दूसरी भाषा में भी छपता है, तभी पृष्ठ पूरा माना जाता है।" },
+        { type: "h2", text: "वित्त" },
+        { type: "p", text: "वित्त लेख शिक्षा हैं। उदाहरण में घर के नाम और रुपये गढ़े हुए हैं और ऐसे चिह्नित हैं। कोई दर, कर की सीमा या बीमा की सीमा इस तरह नहीं लिखी जाती जैसे वह हमेशा सच रहेगी। जहाँ वर्तमान नियम मायने रखता है, लेख उस सार्वजनिक कार्यालय की ओर इशारा करता है जो उसे छापता है, जैसे भारतीय रिज़र्व बैंक, निक्षेप बीमा और प्रत्यय गारंटी निगम, या आयकर विभाग। पाठक को फिर भी अपने बैंक के दस्तावेज़ चाहिए।" },
+        { type: "h2", text: "कहानियाँ" },
+        { type: "p", text: "सोते समय की कहानियाँ और प्रेरणादायक कहानियाँ मौलिक कल्पना हैं। सोते समय की कहानी पर आयु सीमा उसे ज़ोर से पढ़ने वाले वयस्क के लिए संकेत है। यह विकास का आकलन नहीं है। पढ़ने का समय पाठ की लंबाई से लगाया गया अनुमान है।" },
         { type: "h2", text: "चित्र" },
-        { type: "p", text: "चित्र इस वेबसाइट के लिए बनाए गए मौलिक चित्र हैं। ऑल्ट पाठ चित्र को उस भाषा में बताए जिसमें पृष्ठ है।" },
+        { type: "p", text: "चित्र इस वेबसाइट के लिए बनाए गए मौलिक चित्र हैं। ऑल्ट पाठ चित्र को उस भाषा में बताता है जिसमें पृष्ठ है।" },
+        { type: "h2", text: "स्वतंत्रता" },
+        { type: "p", text: "इस साइट के लेख सशुल्क स्थान नहीं हैं। यदि कभी ऐसा हो, लेख खुद बताएगा कि किसने भुगतान किया और क्या तय हुआ। इस संस्करण में कोई सहबद्ध कार्यक्रम नहीं है।" },
         { type: "h2", text: "सुधार" },
-        { type: "p", text: "यदि लेख बदले, और अर्थ बदले, तो दोनों भाषाओं की फ़ाइलों में updatedAt बदलें। कोई महत्वपूर्ण तथ्यात्मक सुधार दोनों भाषाओं में दिखाई देना चाहिए।" },
+        { type: "p", text: "जब लेख का अर्थ बदले, दोनों भाषाओं में अद्यतन तिथि बदलती है। जो पाठक तथ्यात्मक गलती पाए, वह प्रकाशित संपर्क ईमेल पर लिख सकता है। सुधार अंग्रेज़ी और हिन्दी दोनों में दिखना चाहिए।" },
       ],
     },
   },

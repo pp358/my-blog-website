@@ -55,7 +55,17 @@ export function FeaturedArticle({
             <span aria-hidden> · </span>
             <time dateTime={article.publishedAt}>{formatDate(article.publishedAt, lang)}</time>
             <span aria-hidden> · </span>
-            <span>{fill(dict.minuteRead, { n: article.readingMinutes })}</span>
+            {article.ageMin && article.ageMax ? (
+              <>
+                <span>{fill(dict.ages, { min: article.ageMin, max: article.ageMax })}</span>
+                <span aria-hidden> · </span>
+              </>
+            ) : null}
+            <span>
+              {article.category === "bedtime-stories"
+                ? fill(dict.readAloud, { n: article.readingMinutes })
+                : fill(dict.minuteRead, { n: article.readingMinutes })}
+            </span>
           </p>
           <Link
             href={article.href}

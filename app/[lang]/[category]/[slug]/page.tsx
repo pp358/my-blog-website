@@ -81,6 +81,9 @@ export default async function ArticlePage({ params }: Params) {
           mainEntityOfPage: canonical,
           articleSection: category.name,
           keywords: article.tags.join(", "),
+          ...(article.ageMin && article.ageMax
+            ? { typicalAgeRange: `${article.ageMin}-${article.ageMax}` }
+            : {}),
         }}
       />
       <Breadcrumbs
@@ -119,9 +122,19 @@ export default async function ArticlePage({ params }: Params) {
               <time dateTime={article.updatedAt}>{formatDate(article.updatedAt, lang)}</time>
             </dd>
           </div>
+          {article.ageMin && article.ageMax ? (
+            <div>
+              <dt className="sr-only">{dict.ageLabel}</dt>
+              <dd>{fill(dict.ages, { min: article.ageMin, max: article.ageMax })}</dd>
+            </div>
+          ) : null}
           <div>
-            <dt className="sr-only">{dict.minuteRead}</dt>
-            <dd>{fill(dict.minuteRead, { n: article.readingMinutes })}</dd>
+            <dt className="sr-only">{dict.readingTime}</dt>
+            <dd>
+              {article.category === "bedtime-stories"
+                ? fill(dict.readAloud, { n: article.readingMinutes })
+                : fill(dict.minuteRead, { n: article.readingMinutes })}
+            </dd>
           </div>
         </dl>
         <div className="mt-6">

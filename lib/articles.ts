@@ -34,6 +34,15 @@ function asDate(value: unknown, file: string, field: string) {
   fail(file, `"${field}" must be a date in YYYY-MM-DD form.`);
 }
 
+function optionalAge(value: unknown, file: string, field: string) {
+  if (value === undefined || value === null || value === "") return undefined;
+  const number = typeof value === "number" ? value : Number(value);
+  if (!Number.isInteger(number) || number < 1 || number > 18) {
+    fail(file, `"${field}" must be a whole number of years from 1 to 18.`);
+  }
+  return number;
+}
+
 function asTags(value: unknown, file: string) {
   if (!Array.isArray(value) || value.some((tag) => typeof tag !== "string")) {
     fail(file, `"tags" must be a list of strings.`);
@@ -110,6 +119,18 @@ function readArticle(lang: Locale, category: CategorySlug, filePath: string): Ar
   }
 
   const body = content.trim();
+  const ageMin = optionalAge(data.ageMin, label, "ageMin");
+  const ageMax = optionalAge(data.ageMax, label, "ageMax");
+  if ((ageMin === undefined) !== (ageMax === undefined)) {
+    fail(label, `"ageMin" and "ageMax" must be set together.`);
+  }
+  if (ageMin !== undefined && ageMax !== undefined && ageMin > ageMax) {
+    fail(label, `"ageMin" cannot be greater than "ageMax".`);
+  }
+  if (category === "bedtime-stories" && ageMin === undefined) {
+    fail(label, `bedtime stories need "ageMin" and "ageMax".`);
+  }
+
   const article: Article = {
     title: asText(data.title, label, "title"),
     slug,
@@ -123,6 +144,8 @@ function readArticle(lang: Locale, category: CategorySlug, filePath: string): Ar
     tags: asTags(data.tags, label),
     featured: data.featured === true,
     readingMinutes: readingMinutes(body),
+    ageMin,
+    ageMax,
     href: withLocale(lang, `/${category}/${slug}/`),
     content: body,
     toc: extractToc(body),
@@ -211,6 +234,8 @@ export function toSummary(article: Article): ArticleSummary {
     tags: article.tags,
     featured: article.featured,
     readingMinutes: article.readingMinutes,
+    ageMin: article.ageMin,
+    ageMax: article.ageMax,
     href: article.href,
   };
 }

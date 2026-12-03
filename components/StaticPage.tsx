@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ContactForm, PolicyBlocks, PolicyLayout } from "@/components/PolicyLayout";
-import { getDict, isLocale, pageMetadata, type Locale } from "@/lib/i18n";
+import { ContactDetails, PolicyBlocks, PolicyLayout } from "@/components/PolicyLayout";
+import { getDict, isLocale, pageMetadata } from "@/lib/i18n";
 
 type PageKey = keyof ReturnType<typeof getDict>["pages"];
 
@@ -34,7 +34,7 @@ export async function StaticPage({
   return (
     <PolicyLayout lang={lang} kicker={copy.kicker} title={copy.title} description={copy.description}>
       <PolicyBlocks blocks={copy.blocks} />
-      {page === "contact" ? <ContactForm lang={lang as Locale} /> : null}
+      {page === "contact" || page === "about" ? <ContactDetails lang={lang} /> : null}
     </PolicyLayout>
   );
 }

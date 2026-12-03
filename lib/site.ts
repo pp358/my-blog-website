@@ -1,3 +1,20 @@
+function optionalEnv(name: string) {
+  const value = process.env[name]?.trim();
+  return value ? value : undefined;
+}
+
+function contactEmail() {
+  const value = optionalEnv("NEXT_PUBLIC_CONTACT_EMAIL");
+  if (!value) return undefined;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    console.warn(
+      "NEXT_PUBLIC_CONTACT_EMAIL is not a usable email address, so the site will not publish it.",
+    );
+    return undefined;
+  }
+  return value;
+}
+
 export const siteConfig = {
   name: "Bright Hearth",
   tagline: "Money guides, bedtime stories, and everyday learning.",
@@ -9,7 +26,8 @@ export const siteConfig = {
   ),
   locale: "en_IN",
   author: "Bright Hearth Editorial Team",
-  contactEmail: "hello@example.com",
+  publisherName: optionalEnv("NEXT_PUBLIC_PUBLISHER_NAME") || "Bright Hearth Editorial Team",
+  contactEmail: contactEmail(),
   articlesPerPage: 6,
 };
 

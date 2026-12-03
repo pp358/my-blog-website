@@ -4,8 +4,8 @@ import { Fraunces, Noto_Sans_Devanagari, Noto_Serif_Devanagari, Source_Sans_3, S
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { getDict, isLocale, locales } from "@/lib/i18n";
-import { siteConfig } from "@/lib/site";
+import { getDict, isLocale, locales, withLocale } from "@/lib/i18n";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 import "../globals.css";
 
 const sans = Source_Sans_3({
@@ -107,9 +107,11 @@ export default async function LocaleLayout({
           data={{
             "@context": "https://schema.org",
             "@type": "Organization",
-            name: dict.meta.siteName,
+            name: siteConfig.publisherName,
             url: siteConfig.url,
             description: dict.meta.description,
+            ...(siteConfig.contactEmail ? { email: siteConfig.contactEmail } : {}),
+            publishingPrinciples: absoluteUrl(withLocale(lang, "/editorial-policy/")),
           }}
         />
       </body>

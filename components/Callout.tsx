@@ -22,7 +22,7 @@ export function Callout({
   children: ReactNode;
 }) {
   return (
-    <aside className={`my-8 rounded-2xl border px-5 py-4 not-prose ${styles[variant]}`}>
+    <aside className={`my-10 rounded-2xl border px-5 py-5 not-prose sm:px-6 ${styles[variant]}`}>
       <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-faint">
         {title ?? labels[variant]}
       </p>

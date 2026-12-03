@@ -37,9 +37,19 @@ export function ArticleCard({
             {article.description}
           </p>
           <p className="mt-auto pt-3 text-sm text-faint">
+            {article.ageMin && article.ageMax ? (
+              <>
+                <span>{fill(dict.ages, { min: article.ageMin, max: article.ageMax })}</span>
+                <span aria-hidden> · </span>
+              </>
+            ) : null}
             <time dateTime={article.publishedAt}>{formatDate(article.publishedAt, lang)}</time>
             <span aria-hidden> · </span>
-            <span>{fill(dict.minuteRead, { n: article.readingMinutes })}</span>
+            <span>
+              {article.category === "bedtime-stories"
+                ? fill(dict.readAloud, { n: article.readingMinutes })
+                : fill(dict.minuteRead, { n: article.readingMinutes })}
+            </span>
           </p>
         </div>
       </Link>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { getCategories } from "@/lib/categories";
 import { getDict, withLocale, type Locale } from "@/lib/i18n";
+import { siteConfig } from "@/lib/site";
 
 export function SiteFooter({ lang }: { lang: Locale }) {
   const dict = getDict(lang);
@@ -21,6 +22,13 @@ export function SiteFooter({ lang }: { lang: Locale }) {
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">{dict.footerBlurb}</p>
+          {siteConfig.contactEmail ? (
+            <p className="mt-4">
+              <a className="text-sm font-semibold text-ink hover:underline" href={`mailto:${siteConfig.contactEmail}`}>
+                {siteConfig.contactEmail}
+              </a>
+            </p>
+          ) : null}
         </div>
         <div>
           <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-faint">

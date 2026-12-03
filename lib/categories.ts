@@ -16,6 +16,7 @@ const visuals = {
     dot: "bg-finance",
     prose: "prose-finance",
     tinted: false,
+    image: "/images/categories/finance.svg",
   },
   "bedtime-stories": {
     text: "text-bedtime",
@@ -23,6 +24,7 @@ const visuals = {
     dot: "bg-bedtime",
     prose: "prose-bedtime",
     tinted: true,
+    image: "/images/categories/bedtime-stories.svg",
   },
   "motivational-stories": {
     text: "text-motivation",
@@ -30,6 +32,7 @@ const visuals = {
     dot: "bg-motivation",
     prose: "prose-motivation",
     tinted: false,
+    image: "/images/categories/motivational-stories.svg",
   },
   "life-and-learning": {
     text: "text-learning",
@@ -37,6 +40,7 @@ const visuals = {
     dot: "bg-learning",
     prose: "prose-learning",
     tinted: true,
+    image: "/images/categories/life-and-learning.svg",
   },
 } as const;
 
@@ -48,6 +52,8 @@ export type Category = {
   description: string;
   intro: string;
   homeHeading: string;
+  tileAlt: string;
+  image: string;
   text: string;
   soft: string;
   dot: string;

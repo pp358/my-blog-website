@@ -17,6 +17,8 @@ export type ArticleSummary = {
   tags: string[];
   featured: boolean;
   readingMinutes: number;
+  ageMin?: number;
+  ageMax?: number;
   href: string;
 };
 

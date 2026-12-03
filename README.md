@@ -33,7 +33,7 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.example
 
 Canonical links, Open Graph URLs, `robots.txt`, and the sitemap use this value. If it is missing, they fall back to `https://example.com`. Change the URL, then build again.
 
-The contact email in the policy pages is the placeholder `hello@example.com`. Replace it in `lib/site.ts` before you invite readers to write to you. Do not invent a company address or registration number.
+The public email is optional. Set `NEXT_PUBLIC_CONTACT_EMAIL` in the same environment file when you have an inbox you read, then build again. Until then the contact page says that no public email is published. Do not invent a company address or registration number. `NEXT_PUBLIC_PUBLISHER_NAME` is optional and defaults to Bright Hearth Editorial Team.
 
 ## Add a new article
 
@@ -71,7 +71,7 @@ featured: false
 ---
 ```
 
-`category` must match the folder. `updatedAt` cannot be earlier than `publishedAt`. `featuredImage` must point at a real file under `public`. Set `featured: true` on the article that should lead that category. The homepage lead is the newest article that has `featured: true`.
+`category` must match the folder. `updatedAt` cannot be earlier than `publishedAt`. `featuredImage` must point at a real file under `public`. Set `featured: true` on the article that should lead that category. The homepage lead is the newest article that has `featured: true`. A bedtime story also needs `ageMin` and `ageMax`, whole numbers of years, the same in both language files.
 
 3. Write the article in Markdown under the front matter. Use `##` and `###` headings. Those headings become the table of contents. For a made-up example, use the callout:
 
@@ -110,7 +110,7 @@ Publishing a new article is another build. This project does not update itself o
 
 ## What this site does not do
 
-- It does not collect newsletter addresses. The signup box is disabled.
-- It does not send the contact form anywhere.
+- It does not collect newsletter addresses. There is no signup box.
+- It does not include a contact form. A public email appears only after `NEXT_PUBLIC_CONTACT_EMAIL` is set.
 - Search runs in the browser after the search page loads. The query is only placed in the address bar.
 - It does not promise search rankings or automatic indexing. The sitemap and metadata make the pages eligible for crawlers. Indexing is up to the search engine.

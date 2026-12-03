@@ -94,6 +94,21 @@ h2 {
   scroll-margin-top: 6.5rem;
 }
 
+.prose :where(p) {
+  margin-top: 1.15em;
+  margin-bottom: 1.15em;
+}
+
+.prose :where(h2) {
+  margin-top: 2.35em;
+  margin-bottom: 0.55em;
+}
+
+.prose :where(li) {
+  margin-top: 0.35em;
+  margin-bottom: 0.35em;
+}
+
 .prose :where(a) {
   font-weight: 600;
   text-decoration-thickness: 1px;
@@ -102,12 +117,30 @@ h2 {
 
 .prose :where(table) {
   display: block;
-  width: max-content;
+  width: 100%;
   max-width: 100%;
   overflow-x: auto;
+  border-collapse: collapse;
   font-family: var(--font-sans-family), ui-sans-serif, sans-serif;
   font-size: 0.95rem;
   line-height: 1.5;
+}
+
+.prose :where(th, td) {
+  border: 1px solid var(--color-line);
+  padding: 0.7rem 0.85rem;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.prose :where(th) {
+  background: var(--color-paper-deep);
+  font-weight: 650;
+  text-align: left;
+}
+
+.prose :where(tbody tr:nth-child(even) td) {
+  background: #fbf8f4;
 }
 
 .card-lift {

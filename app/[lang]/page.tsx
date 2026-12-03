@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Search } from "lucide-react";
 import { ArticleCard } from "@/components/ArticleCard";
 import { ArticleImage } from "@/components/ArticleImage";
-import { CategoryBand } from "@/components/CategoryBand";
+import { CategoryTiles } from "@/components/CategoryTiles";
 import { Container } from "@/components/Container";
 import { FeaturedArticle } from "@/components/FeaturedArticle";
 import { JsonLd } from "@/components/JsonLd";
 import { Newsletter } from "@/components/Newsletter";
 import { getAllArticles, getFeaturedArticle, toSummary } from "@/lib/articles";
-import { getCategories } from "@/lib/categories";
 import { getDict, isLocale, pageMetadata, withLocale } from "@/lib/i18n";
 import { absoluteUrl } from "@/lib/site";
 
@@ -89,17 +87,6 @@ export default async function HomePage({
                 {dict.search}
               </button>
             </form>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {getCategories(lang).map((category) => (
-                <Link
-                  key={category.slug}
-                  href={category.href}
-                  className={`rounded-full px-3 py-1.5 text-sm font-semibold ${category.soft} ${category.text}`}
-                >
-                  {category.name}
-                </Link>
-              ))}
-            </div>
           </div>
           <figure className="overflow-hidden rounded-[2rem] border border-line bg-card">
             <ArticleImage
@@ -124,9 +111,7 @@ export default async function HomePage({
         </Container>
       )}
 
-      {getCategories(lang).map((category) => (
-        <CategoryBand key={category.slug} lang={lang} slug={category.slug} articles={articles} />
-      ))}
+      <CategoryTiles lang={lang} />
 
       {latest.length > 0 ? (
         <section aria-labelledby="latest-heading" className="border-t border-line">

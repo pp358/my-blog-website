@@ -5,6 +5,10 @@ Every illustration on Bright Hearth was drawn for this website as an original SV
 | File | What it shows | Source | Licence |
 | --- | --- | --- | --- |
 | `public/images/home/reading-room.svg` | Reading corner with a book, plant, window, and coin jar | Original artwork for Bright Hearth | Original work. All rights reserved by the site operator. |
+| `public/images/categories/finance.svg` | Notebook, coins, and a savings jar | Original artwork for Bright Hearth | Original work. All rights reserved by the site operator. |
+| `public/images/categories/bedtime-stories.svg` | A generic rabbit on a hill under a moon | Original artwork for Bright Hearth | Original work. All rights reserved by the site operator. |
+| `public/images/categories/motivational-stories.svg` | Stepping stones on a warm hill | Original artwork for Bright Hearth | Original work. All rights reserved by the site operator. |
+| `public/images/categories/life-and-learning.svg` | Books, a window, and morning light | Original artwork for Bright Hearth | Original work. All rights reserved by the site operator. |
 | `public/images/finance/monthly-budget.svg` | Notebook, pencil, coins, and a savings jar | Original artwork for Bright Hearth | Original work. All rights reserved by the site operator. |
 | `public/images/finance/rd-and-fd.svg` | A locked chest beside monthly envelopes | Original artwork for Bright Hearth | Original work. All rights reserved by the site operator. |
 | `public/images/finance/home-loan-emi.svg` | A simple house, a calendar, and coins | Original artwork for Bright Hearth | Original work. All rights reserved by the site operator. |

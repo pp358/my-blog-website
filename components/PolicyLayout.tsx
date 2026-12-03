@@ -1,6 +1,7 @@
-import { getDict, type Locale, type PolicyBlock } from "@/lib/i18n";
+import { fill, getDict, type Locale, type PolicyBlock } from "@/lib/i18n";
 import type { ReactNode } from "react";
 import { Container } from "@/components/Container";
+import { siteConfig } from "@/lib/site";
 
 export function PolicyLayout({
   lang,
@@ -53,37 +54,23 @@ export function PolicyBlocks({ blocks }: { blocks: PolicyBlock[] }) {
   });
 }
 
-export function ContactForm({ lang }: { lang: Locale }) {
+export function ContactDetails({ lang }: { lang: Locale }) {
   const dict = getDict(lang);
+  const email = siteConfig.contactEmail;
   return (
-    <form className="not-prose mt-6 space-y-4" aria-describedby="contact-form-note">
-      <fieldset disabled className="space-y-4">
-        <legend className="sr-only">{dict.links.contact}</legend>
-        <div>
-          <label htmlFor="contact-name" className="block text-sm font-semibold">
-            {dict.contactName}
-          </label>
-          <input id="contact-name" type="text" className="mt-1 h-11 w-full rounded-xl border border-line bg-card px-3" />
-        </div>
-        <div>
-          <label htmlFor="contact-email" className="block text-sm font-semibold">
-            {dict.contactEmail}
-          </label>
-          <input id="contact-email" type="email" className="mt-1 h-11 w-full rounded-xl border border-line bg-card px-3" />
-        </div>
-        <div>
-          <label htmlFor="contact-message" className="block text-sm font-semibold">
-            {dict.contactMessage}
-          </label>
-          <textarea id="contact-message" rows={5} className="mt-1 w-full rounded-xl border border-line bg-card px-3 py-2" />
-        </div>
-        <button type="button" className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper">
-          {dict.contactButton}
-        </button>
-      </fieldset>
-      <p id="contact-form-note" className="text-sm text-muted">
-        {dict.contactFormNote}
+    <div className="not-prose mt-8 rounded-2xl border border-line bg-card px-5 py-4">
+      <p className="text-sm font-semibold text-ink">
+        {fill(dict.publishedBy, { name: siteConfig.publisherName })}
       </p>
-    </form>
+      {email ? (
+        <p className="mt-2 text-base">
+          <a className="font-semibold text-learning underline decoration-1 underline-offset-4" href={`mailto:${email}`}>
+            {email}
+          </a>
+        </p>
+      ) : (
+        <p className="mt-2 text-sm leading-relaxed text-muted">{dict.contactUnset}</p>
+      )}
+    </div>
   );
 }
