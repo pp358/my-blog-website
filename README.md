@@ -91,18 +91,20 @@ These figures are not a real quote.
 
 Links inside an article can stay unprefixed, such as `[a monthly budget](/finance/how-to-create-a-monthly-budget/)`. The site adds `/en/` or `/hi/` from the page the reader is on. Write the Hindi file in Hindi, including the title, description, alt text, and headings. Keep the same slug so the language switcher lands on the translation.
 
-## Deploy on Cloudflare Pages
+## Deploy on Cloudflare
 
-1. Push the project to a Git repository.
-2. In Cloudflare Pages, create a project from that repository.
-3. Use a static export, not the Next.js worker runtime.
+`wrangler.jsonc` tells Cloudflare to upload the static `out` folder. That stops Wrangler from guessing a server build and running `npx opennextjs-cloudflare build`.
+
+1. Push the project to GitHub.
+2. In Cloudflare, create a Worker from that repository.
+3. Set the commands:
    - Build command: `npm run build`
-   - Build output directory: `out`
-   - Node version: 20 or newer
-4. Add an environment variable: `NEXT_PUBLIC_SITE_URL` = your real `https://` address.
-5. Deploy, then open `/sitemap.xml` and a couple of article URLs to confirm the canonical host.
+   - Deploy command: `npx wrangler deploy`
+4. Node version: 20 or newer.
+5. Add an environment variable: `NEXT_PUBLIC_SITE_URL` = your real `https://` address.
+6. Deploy, then open `/en/`, `/hi/`, and `/sitemap.xml`.
 
-`trailingSlash` is enabled, so each route is a folder with `index.html`. That matches Cloudflare Pages.
+`npm run build` writes one `index.html` per route into `out`. `public/_redirects` sends `/` to `/en/`.
 
 Publishing a new article is another build. This project does not update itself on the server when you save a file.
 
